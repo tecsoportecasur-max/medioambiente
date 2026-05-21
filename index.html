@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardianes del Medio Ambiente</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f0f8f4;
+      color: #1f3d2b;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 88vh;
+      background:
+        linear-gradient(rgba(10, 70, 38, 0.68), rgba(10, 70, 38, 0.72)),
+        url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 90px 20px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    header h1 {
+      font-size: 3.6rem;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    header p {
+      margin: auto;
+      font-size: 1.25rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      background: #145c38;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 70px 20px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 2.2rem;
+      color: #145c38;
+    }
+
+    .intro {
+      background: white;
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .intro img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card h3 {
+      color: #1b7f4c;
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      background: #1b7f4c;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid #1b7f4c;
+    }
+
+    .button:hover {
+      background: #145c38;
+      border-color: #145c38;
+    }
+
+    .button.secondary {
+      background: white;
+      color: #145c38;
+      border-color: white;
+    }
+
+    .button.secondary:hover {
+      background: #d8f3dc;
+      color: #145c38;
+    }
+
+    .activity-list li {
+      margin-bottom: 10px;
+      list-style: none;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .activity-list li::before {
+      content: "🌱";
+      position: absolute;
+      left: 0;
+    }
+
+    .banner {
+      background:
+        linear-gradient(rgba(216, 243, 220, 0.9), rgba(183, 228, 199, 0.9)),
+        url("https://images.unsplash.com/photo-1520962922320-2038eebab146?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      padding: 55px 35px;
+      text-align: center;
+      margin-top: 30px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .banner h3 {
+      font-size: 2rem;
+      color: #145c38;
+      margin-bottom: 10px;
+    }
+
+    .quiz-box {
+      background: #ffffff;
+      border-left: 8px solid #1b7f4c;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    footer {
+      background: #145c38;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 800px) {
+      header h1 {
+        font-size: 2.4rem;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        display: block;
+        margin: 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-content">
+      <h1>Guardianes del Medio Ambiente</h1>
+      <p>Una página educativa para aprender, actuar y crear conciencia sobre el cuidado de nuestro planeta mediante cartillas, actividades, retos ambientales y material visual.</p>
+      <div class="hero-buttons">
+        <a href="#cartillas" class="button">Ver cartillas</a>
+        <a href="#actividades" class="button secondary">Ver actividades</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#cartillas">Cartillas</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#retos">Retos</a>
+    <a href="#galeria">Galería</a>
+    <a href="#consejos">Consejos</a>
+  </nav>
+
+  <section id="inicio">
+    <div class="intro">
+      <div>
+        <h2 class="section-title">¿Por qué cuidar el medio ambiente?</h2>
+        <p>El medio ambiente nos da aire, agua, alimentos, energía y vida. Cuidarlo no es solo una tarea de los gobiernos o las empresas; también es responsabilidad de cada persona desde su casa, escuela, comunidad o lugar de trabajo.</p>
+        <br />
+        <p>Pequeñas acciones como ahorrar agua, separar residuos, sembrar árboles y reducir el uso de plástico pueden generar grandes cambios.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Planta pequeña creciendo en la tierra" />
+    </div>
+  </section>
+
+  <section id="cartillas">
+    <h2 class="section-title">Cartillas Ambientales</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Paisaje con agua y naturaleza" />
+        <div class="card-content">
+          <span class="icon">💧</span>
+          <h3>Cartilla 1: Cuidado del Agua</h3>
+          <p>Aprende por qué el agua es un recurso vital, cómo evitar su desperdicio y qué acciones aplicar en casa o la escuela.</p>
+          <a href="#" class="button">Ver cartilla</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80" alt="Materiales reciclables" />
+        <div class="card-content">
+          <span class="icon">♻️</span>
+          <h3>Cartilla 2: Reciclaje</h3>
+          <p>Conoce cómo separar los residuos, qué materiales se pueden reciclar y cómo reducir la basura diaria.</p>
+          <a href="#" class="button">Ver cartilla</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80" alt="Manos sosteniendo una planta" />
+        <div class="card-content">
+          <span class="icon">🌳</span>
+          <h3>Cartilla 3: Reforestación</h3>
+          <p>Descubre la importancia de los árboles, cómo sembrarlos correctamente y cómo proteger las áreas verdes.</p>
+          <a href="#" class="button">Ver cartilla</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1569163139394-de44cb5894ce?auto=format&fit=crop&w=900&q=80" alt="Planeta tierra y naturaleza" />
+        <div class="card-content">
+          <span class="icon">🌎</span>
+          <h3>Cartilla 4: Cambio Climático</h3>
+          <p>Comprende qué es el cambio climático, sus causas, consecuencias y cómo podemos ayudar a reducirlo.</p>
+          <a href="#" class="button">Ver cartilla</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actividades">
+    <h2 class="section-title">Actividades Educativas</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?auto=format&fit=crop&w=900&q=80" alt="Grupo de estudiantes realizando actividad" />
+        <div class="card-content">
+          <h3>Actividad 1: Mi huella ambiental</h3>
+          <p>Los estudiantes identifican acciones diarias que afectan el ambiente y proponen cambios para reducir su impacto.</p>
+          <ul class="activity-list">
+            <li>Hacer una lista de hábitos diarios.</li>
+            <li>Marcar cuáles contaminan o desperdician recursos.</li>
+            <li>Crear un compromiso ambiental personal.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=900&q=80" alt="Recipientes para clasificar residuos" />
+        <div class="card-content">
+          <h3>Actividad 2: Clasificación de residuos</h3>
+          <p>Dinámica para aprender a separar residuos orgánicos, reciclables y no reciclables.</p>
+          <ul class="activity-list">
+            <li>Usar tarjetas con nombres de residuos.</li>
+            <li>Separarlas por categoría.</li>
+            <li>Explicar por qué pertenecen a cada grupo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80" alt="Personas voluntarias limpiando una zona" />
+        <div class="card-content">
+          <h3>Actividad 3: Patrulla ecológica</h3>
+          <p>Grupo encargado de revisar áreas comunes, promover limpieza y dar recomendaciones ambientales.</p>
+          <ul class="activity-list">
+            <li>Revisar uso de agua y energía.</li>
+            <li>Detectar basura en áreas verdes.</li>
+            <li>Proponer mejoras semanales.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80" alt="Persona sembrando una planta" />
+        <div class="card-content">
+          <h3>Actividad 4: Siembra una vida</h3>
+          <p>Actividad práctica para sembrar plantas o árboles y darles seguimiento durante varias semanas.</p>
+          <ul class="activity-list">
+            <li>Elegir una planta adecuada.</li>
+            <li>Preparar el lugar de siembra.</li>
+            <li>Registrar su crecimiento.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="retos">
+    <h2 class="section-title">Retos Ambientales</h2>
+    <div class="banner">
+      <h3>Reto de 7 días por el planeta</h3>
+      <p>Cada día realiza una acción sencilla para ayudar al medio ambiente.</p>
+    </div>
+
+    <div class="grid" style="margin-top: 30px;">
+      <div class="card"><div class="card-content"><h3>Día 1</h3><p>No usar bolsas plásticas.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 2</h3><p>Ahorrar agua al bañarse o lavar.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 3</h3><p>Separar residuos reciclables.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 4</h3><p>Apagar luces innecesarias.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 5</h3><p>Reutilizar una botella o recipiente.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 6</h3><p>Sembrar o cuidar una planta.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Día 7</h3><p>Compartir un mensaje ambiental.</p></div></div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <h2 class="section-title">Galería Ambiental</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1470114716159-e389f8712fda?auto=format&fit=crop&w=800&q=80" alt="Bosque verde" />
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Río y montañas" />
+      <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=800&q=80" alt="Paisaje natural" />
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Campo natural" />
+    </div>
+  </section>
+
+  <section id="consejos">
+    <h2 class="section-title">Consejos para cuidar el planeta</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-content">
+          <span class="icon">🚰</span>
+          <h3>Ahorra agua</h3>
+          <p>Cierra la llave mientras te cepillas, repara fugas y reutiliza agua cuando sea posible.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <span class="icon">💡</span>
+          <h3>Ahorra energía</h3>
+          <p>Apaga luces, desconecta cargadores y aprovecha la luz natural durante el día.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <span class="icon">🛍️</span>
+          <h3>Reduce el plástico</h3>
+          <p>Usa bolsas reutilizables, evita productos desechables y compra de forma responsable.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <span class="icon">🚲</span>
+          <h3>Muévete sostenible</h3>
+          <p>Camina, usa bicicleta o comparte transporte cuando sea posible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2 class="section-title">Mini cuestionario ambiental</h2>
+    <div class="quiz-box">
+      <h3>Pregunta 1</h3>
+      <p>¿Por qué es importante separar los residuos?</p>
+    </div>
+    <div class="quiz-box">
+      <h3>Pregunta 2</h3>
+      <p>Menciona tres acciones para ahorrar agua en casa.</p>
+    </div>
+    <div class="quiz-box">
+      <h3>Pregunta 3</h3>
+      <p>¿Qué beneficios tienen los árboles para el planeta?</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Guardianes del Medio Ambiente © 2026</p>
+    <p>Aprender, cuidar y actuar por un planeta mejor.</p>
+  </footer>
+</body>
+</html>
